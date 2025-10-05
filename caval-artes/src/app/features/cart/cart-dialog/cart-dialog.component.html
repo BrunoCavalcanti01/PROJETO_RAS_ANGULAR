@@ -1,0 +1,52 @@
+<h2 mat-dialog-title>Carrinho</h2>
+
+<div mat-dialog-content>
+  <ng-container *ngIf="(items$ | async) as items">
+    <ng-container *ngIf="items.length; else empty">
+      <div class="item" *ngFor="let it of items">
+        <img [src]="it.product.imageUrl" [alt]="it.product.name" class="thumb" />
+        <div class="info">
+          <div class="name">{{ it.product.name }}</div>
+          <div class="meta">
+            <span class="price">{{ it.product.price | currency:'BRL':'symbol':'1.2-2' }}</span>
+            <span class="qty">Qtd: {{ it.quantity }}</span>
+          </div>
+        </div>
+
+        <button
+          mat-icon-button
+          color="warn"
+          class="remove"
+          (click)="remove(it.product.id)"
+          aria-label="Remover item"
+          title="Remover"
+        >
+          <mat-icon>delete</mat-icon>
+        </button>
+      </div>
+
+      <mat-divider></mat-divider>
+
+      <div class="total">
+        <span>Total</span>
+        <strong>{{ total$ | async | currency:'BRL':'symbol':'1.2-2' }}</strong>
+      </div>
+    </ng-container>
+
+    <ng-template #empty>
+      <p class="empty">Seu carrinho está vazio.</p>
+    </ng-template>
+  </ng-container>
+</div>
+
+<div mat-dialog-actions>
+  <button mat-button mat-dialog-close>Continuar comprando</button>
+  <button
+    mat-raised-button
+    color="primary"
+    (click)="openCheckout()"
+    [disabled]="!( (items$ | async)?.length )"
+  >
+    Finalizar compra
+  </button>
+</div>

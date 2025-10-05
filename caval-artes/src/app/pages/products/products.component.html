@@ -1,0 +1,11 @@
+<section>
+  <h2 class="text-xl md:text-2xl font-semibold mb-4 md:mb-6">Artes disponíveis</h2>
+
+  <div class="products-grid">
+    <ca-product-card
+      *ngFor="let p of products$ | async"
+      [product]="p"
+      (buy)="onBuy(p)"
+    />
+  </div>
+</section>

@@ -1,0 +1,28 @@
+
+<mat-toolbar color="primary" class="px-3 md:px-4">
+  <span class="font-semibold">Caval Artes</span>
+  <span class="flex-1"></span>
+
+  <a mat-button routerLink="/produtos" routerLinkActive="active">Artes</a>
+  <a mat-button routerLink="/login" routerLinkActive="active">Login</a>
+
+  <button
+    mat-stroked-button
+    aria-label="Abrir carrinho"
+    title="Carrinho"
+    (click)="openCart()"
+  >
+    <mat-icon
+      [matBadge]="(cartCount$ | async) ?? 0"
+      [matBadgeHidden]="(cartCount$ | async) === 0"
+      matBadgeColor="warn"
+      matBadgeOverlap="false"
+    >
+      shopping_cart
+    </mat-icon>
+  </button>
+</mat-toolbar>
+
+<main class="page-container">
+  <router-outlet />
+</main>

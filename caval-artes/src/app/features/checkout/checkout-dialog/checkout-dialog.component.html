@@ -1,0 +1,88 @@
+<h2 mat-dialog-title>Finalizar compra</h2>
+
+<div mat-dialog-content>
+  <form [formGroup]="form" class="form">
+    <section class="section">
+      <h3 class="section-title">Opção de pagamento</h3>
+      <mat-radio-group formControlName="payment" class="radio-group">
+        <mat-radio-button value="PIX">PIX</mat-radio-button>
+        <mat-radio-button value="Boleto">Boleto</mat-radio-button>
+        <mat-radio-button value="Cartão">Cartão de crédito</mat-radio-button>
+      </mat-radio-group>
+    </section>
+
+    <mat-divider></mat-divider>
+
+    <section class="section">
+      <h3 class="section-title">Endereço</h3>
+
+      <div class="grid">
+        <mat-form-field>
+          <mat-label>Nome</mat-label>
+          <input matInput formControlName="name" />
+        </mat-form-field>
+
+        <mat-form-field>
+          <mat-label>CEP</mat-label>
+          <input matInput formControlName="cep" placeholder="00000-000" />
+        </mat-form-field>
+
+        <mat-form-field class="col-span-2">
+          <mat-label>Endereço</mat-label>
+          <input matInput formControlName="address" />
+        </mat-form-field>
+
+        <mat-form-field>
+          <mat-label>Número</mat-label>
+          <input matInput formControlName="number" />
+        </mat-form-field>
+
+        <mat-form-field>
+          <mat-label>Cidade</mat-label>
+          <input matInput formControlName="city" />
+        </mat-form-field>
+
+        <mat-form-field>
+          <mat-label>UF</mat-label>
+          <input matInput maxlength="2" placeholder="UF" formControlName="state" />
+        </mat-form-field>
+
+        <mat-form-field class="col-span-2">
+          <mat-label>Complemento (opcional)</mat-label>
+          <input matInput formControlName="complement" />
+        </mat-form-field>
+      </div>
+    </section>
+
+    <mat-divider></mat-divider>
+
+    <section class="section">
+      <h3 class="section-title">Resumo do pedido</h3>
+
+      <div class="summary-list" *ngIf="(items$ | async) as items">
+        <div class="summary-item" *ngFor="let it of items">
+          <div class="summary-name">{{ it.product.name }}</div>
+          <div class="summary-qty">x{{ it.quantity }}</div>
+          <div class="summary-price">{{ it.product.price | currency:'BRL':'symbol':'1.2-2' }}</div>
+        </div>
+      </div>
+
+      <div class="summary-total">
+        <span>Total</span>
+        <strong>{{ total$ | async | currency:'BRL':'symbol':'1.2-2' }}</strong>
+      </div>
+    </section>
+  </form>
+</div>
+
+<div mat-dialog-actions align="end">
+  <button mat-button mat-dialog-close>Cancelar</button>
+  <button
+    mat-raised-button
+    color="primary"
+    (click)="submit()"
+    [disabled]="form.invalid"
+  >
+    Confirmar pedido
+  </button>
+</div>
